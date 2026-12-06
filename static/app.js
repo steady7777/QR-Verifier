@@ -111,7 +111,7 @@ function handleFileUpload(event) {
     const base64Image = e.target.result;
 
     // Send to Flask for decoding with pyzbar
-    fetch('http://127.0.0.1:5000/decode', {
+    fetch('/decode', {
       method  : 'POST',
       headers : { 'Content-Type': 'application/json' },
       body    : JSON.stringify({ image: base64Image })
@@ -151,7 +151,7 @@ function verifyScan() {
   scanningMsg.style.display = 'block';
   resultsDiv.style.display  = 'none';
 
-  fetch('http://127.0.0.1:5000/verify', {
+  fetch('/verify', {
     method  : 'POST',
     headers : { 'Content-Type': 'application/json' },
     body    : JSON.stringify({
